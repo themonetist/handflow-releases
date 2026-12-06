@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HandFlow – ClubGG hands live in PokerTracker 4</title>
+<meta name="description" content="HandFlow imports your ClubGG cash games and sit-and-goes into PokerTracker 4 while you play. Windows, read-only, local.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root{--bg:#0b0b0b;--card:#141414;--line:#2b2512;--gold:#d4af37;--gold-hi:#f0cb5a;--text:#ededed;--muted:#8c8c8c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.55}
+  a{color:var(--gold);text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+  nav .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;color:var(--gold)}
+  nav .brand img{width:34px;height:34px}
+  nav .links a{margin-left:26px;color:var(--muted);font-size:14px}
+  nav .links a:hover{color:var(--gold)}
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:56px 0 72px}
+  h1{font-size:52px;line-height:1.08;letter-spacing:-.02em}
+  h1 span{color:var(--gold)}
+  .lead{margin:20px 0 30px;color:#c9c9c9;font-size:19px;max-width:520px}
+  .btn{display:inline-block;padding:14px 28px;border-radius:6px;font-weight:700;font-size:16px}
+  .btn.primary{background:var(--gold);color:#111}
+  .btn.primary:hover{background:var(--gold-hi)}
+  .btn.ghost{border:1px solid #6e5c1c;color:var(--gold);margin-left:12px}
+  .btn.ghost:hover{background:#1d1a0e}
+  .meta{margin-top:16px;color:var(--muted);font-size:13px}
+  .shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(212,175,55,.08)}
+  .shot img{display:block;width:100%}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:30px;margin-bottom:8px;letter-spacing:-.01em}
+  h2 + p.sub{color:var(--muted);margin-bottom:34px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
+  .card h3{color:var(--gold);font-size:16px;margin-bottom:8px}
+  .card p{color:#bdbdbd;font-size:15px}
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .steps .card{position:relative;padding-top:54px}
+  .steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:18px;left:22px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#111;font-weight:800;display:flex;align-items:center;justify-content:center}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  td:first-child{color:var(--gold);width:190px;font-weight:600}
+  td:last-child{color:#c9c9c9}
+  .cta{text-align:center;padding:72px 0}
+  .cta p{color:var(--muted);margin:10px 0 26px}
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:13px}
+  footer p+p{margin-top:8px}
+  @media(max-width:860px){.hero{grid-template-columns:1fr}h1{font-size:40px}.grid,.steps{grid-template-columns:1fr}nav .links{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand"><img src="icon.png" alt="">HandFlow</div>
+    <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">Details</a><a href="https://github.com/themonetist/handflow-releases/releases/latest">Download</a></div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Your ClubGG hands,<br><span>live in PokerTracker 4.</span></h1>
+      <p class="lead">HandFlow reads your ClubGG tables while you play and writes every finished hand as a PokerTracker 4 hand history. Cash games and sit-and-goes, with buy-in, finish position and prize.</p>
+      <a class="btn primary" href="https://github.com/themonetist/handflow-releases/releases/latest">Download for Windows</a>
+      <a class="btn ghost" href="#how">How it works</a>
+      <p class="meta">Windows 10/11 · PokerTracker 4 · automatic updates</p>
+    </div>
+    <div class="shot"><img src="screenshot.png" alt="HandFlow window showing two tracked tables"></div>
+  </header>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <p class="sub">Open HandFlow, play. Nothing to export, nothing to copy.</p>
+    <div class="grid">
+      <div class="card"><h3>Live import</h3><p>Each hand is written as soon as it ends. PokerTracker 4 picks it up through “Get Hands While Playing”.</p></div>
+      <div class="card"><h3>Sit-and-goes</h3><p>Tournament ID, buy-in and fee, blind levels, finish positions and prizes. Your results show up in PokerTracker 4’s tournament stats.</p></div>
+      <div class="card"><h3>Cash games</h3><p>Blinds, antes, all-in cards and showdowns, with the table name ClubGG shows.</p></div>
+      <div class="card"><h3>Stays on your PC</h3><p>Capture, conversion and hand files are local. The only network request is the update check.</p></div>
+      <div class="card"><h3>Join anytime</h3><p>Start HandFlow before or after ClubGG. It recovers the connection state of a table that is already running.</p></div>
+      <div class="card"><h3>Updates itself</h3><p>When ClubGG changes something, the fix is released once and every installed copy updates on its next start.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="sub">Setup takes about two minutes.</p>
+    <div class="steps">
+      <div class="card"><h3>Run HandFlow</h3><p>Start HandFlow.exe and accept the administrator prompt. Windows needs it for packet capture.</p></div>
+      <div class="card"><h3>Add the folder once</h3><p>In PokerTracker 4: Configure → Site Configuration → RedDragon → add <b>Documents\HandFlow\Hands</b>. HandFlow shows whether this is set.</p></div>
+      <div class="card"><h3>Play ClubGG</h3><p>Hands appear in PokerTracker 4 within seconds of finishing. The HandFlow window shows each table and its hand count.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Details</h2>
+    <p class="sub">What it touches, and what it does not.</p>
+    <table>
+      <tr><td>Read-only</td><td>HandFlow listens to your own ClubGG connection with Windows’ built-in packet monitor (pktmon). It sends nothing to ClubGG, does not log in, and never takes poker actions.</td></tr>
+      <tr><td>Local</td><td>Capture, conversion and the hand files stay on your PC. The only network request is the update check on GitHub.</td></tr>
+      <tr><td>Requirements</td><td>Windows 10/11, administrator rights, the ClubGG desktop client, PokerTracker 4.</td></tr>
+      <tr><td>Limits</td><td>One table window per tournament. If HandFlow starts while a table is already open, close the table window once and open it again so player names and buy-in are read.</td></tr>
+      <tr><td>Not affiliated</td><td>HandFlow is an independent tool. It is not affiliated with ClubGG or PokerTracker. Product names belong to their owners. Check the terms of the sites you play on before using any third-party tool.</td></tr>
+    </table>
+  </section>
+
+  <section class="cta">
+    <h2>Get HandFlow</h2>
+    <p>One file, no installer. Updates itself.</p>
+    <a class="btn primary" href="https://github.com/themonetist/handflow-releases/releases/latest">Download for Windows</a>
+  </section>
+
+  <footer>
+    <p>© 2026 The Monetist · <a href="https://themonetist.com">themonetist.com</a></p>
+    <p>HandFlow is not affiliated with ClubGG or PokerTracker.</p>
+  </footer>
+</div>
+</body>
+</html>
