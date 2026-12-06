@@ -3,117 +3,224 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HandFlow – ClubGG hands live in PokerTracker 4</title>
-<meta name="description" content="HandFlow imports your ClubGG cash games and sit-and-goes into PokerTracker 4 while you play. Windows, read-only, local.">
+<title>HandFlow — ClubGG hands into PokerTracker 4</title>
+<meta name="description" content="HandFlow writes every ClubGG hand into PokerTracker 4 while you play. Cash games and sit-and-goes. Windows.">
 <link rel="icon" href="favicon.png">
 <style>
-  :root{--bg:#0b0b0b;--card:#141414;--line:#2b2512;--gold:#d4af37;--gold-hi:#f0cb5a;--text:#ededed;--muted:#8c8c8c}
+  :root{
+    --ink:#0a0a09; --ink2:#11110f; --gold:#d4af37; --gold2:#f3d77a; --bone:#efe9da; --dim:#8a8577; --rule:#2a261b;
+    --serif:"Bodoni MT","Didot","Playfair Display",Georgia,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,sans-serif;
+    --mono:"Cascadia Mono","Consolas","SF Mono",monospace;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.55}
-  a{color:var(--gold);text-decoration:none}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
-  nav .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;color:var(--gold)}
-  nav .brand img{width:34px;height:34px}
-  nav .links a{margin-left:26px;color:var(--muted);font-size:14px}
-  nav .links a:hover{color:var(--gold)}
-  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:56px 0 72px}
-  h1{font-size:52px;line-height:1.08;letter-spacing:-.02em}
-  h1 span{color:var(--gold)}
-  .lead{margin:20px 0 30px;color:#c9c9c9;font-size:19px;max-width:520px}
-  .btn{display:inline-block;padding:14px 28px;border-radius:6px;font-weight:700;font-size:16px}
-  .btn.primary{background:var(--gold);color:#111}
-  .btn.primary:hover{background:var(--gold-hi)}
-  .btn.ghost{border:1px solid #6e5c1c;color:var(--gold);margin-left:12px}
-  .btn.ghost:hover{background:#1d1a0e}
-  .meta{margin-top:16px;color:var(--muted);font-size:13px}
-  .shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(212,175,55,.08)}
+  body{background:var(--ink);color:var(--bone);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
+    background-image:radial-gradient(#fff 1px,transparent 1px);background-size:3px 3px}
+  a{color:inherit}
+  .w{max-width:1120px;margin:0 auto;padding:0 32px}
+
+  /* top */
+  .top{display:flex;justify-content:space-between;align-items:center;padding:28px 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .mark{display:flex;align-items:center;gap:10px;color:var(--bone);text-decoration:none}
+  .mark img{width:26px;height:26px}
+  .top a.dl{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;padding:70px 0 110px;align-items:start}
+  .kicker{font:12px/1 var(--mono);color:var(--gold);letter-spacing:.08em}
+  h1{font:400 clamp(54px,8vw,108px)/.92 var(--serif);letter-spacing:-.02em;margin:26px 0 30px}
+  h1 em{font-style:italic;color:var(--gold)}
+  .hero p{max-width:30em;color:#cfc8b6;font-size:18px}
+  .act{margin-top:38px;display:flex;align-items:center;gap:26px}
+  .btn{background:var(--gold);color:#0a0a09;text-decoration:none;font-weight:700;padding:16px 30px;letter-spacing:.02em}
+  .btn:hover{background:var(--gold2)}
+  .act small{font:12px/1.5 var(--mono);color:var(--dim)}
+
+  /* hand history ticket */
+  .ticket{position:relative;background:#f3eee1;color:#1b1a17;padding:26px 26px 30px;font:12.5px/1.65 var(--mono);
+    transform:rotate(1.2deg);box-shadow:0 40px 80px rgba(0,0,0,.6);min-height:440px}
+  .ticket:before,.ticket:after{content:"";position:absolute;left:0;right:0;height:10px;
+    background:radial-gradient(circle at 5px 0,var(--ink) 5px,transparent 5.5px) 0 0/12px 10px repeat-x}
+  .ticket:before{top:-1px}
+  .ticket:after{bottom:-1px;transform:rotate(180deg)}
+  .ticket .hd{display:flex;justify-content:space-between;font-size:11px;color:#6d6656;border-bottom:1px dashed #b9b09a;padding-bottom:10px;margin-bottom:12px}
+  .ticket pre{white-space:pre-wrap;font:inherit}
+  .ticket .c{display:inline-block;padding:0 3px;border:1px solid #1b1a17;border-radius:2px;margin-right:2px;font-weight:700}
+  .ticket .r{color:#b0201b;border-color:#b0201b}
+  .cursor{display:inline-block;width:7px;height:13px;background:#1b1a17;vertical-align:-2px;animation:b 1s steps(1) infinite}
+  @keyframes b{50%{opacity:0}}
+  .stamp{position:absolute;right:22px;bottom:26px;border:2px solid #1d6b3a;color:#1d6b3a;font:700 13px/1.2 var(--mono);
+    padding:8px 12px;transform:rotate(-8deg);letter-spacing:.06em;opacity:0;transition:opacity .4s}
+  .stamp.on{opacity:.9}
+
+  /* board */
+  .sec{border-top:1px solid var(--rule);padding:90px 0}
+  .lbl{font:12px/1 var(--mono);color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+  h2{font:400 clamp(34px,4.4vw,54px)/1.05 var(--serif);margin:16px 0 50px;max-width:16em}
+  h2 em{color:var(--gold)}
+  .board{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .street{font:11px/1 var(--mono);color:var(--dim);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+  .pc{position:relative;aspect-ratio:5/7;background:var(--bone);color:#141310;border-radius:10px;padding:18px 16px;
+    display:flex;flex-direction:column;justify-content:flex-end;transition:transform .25s}
+  .pc:hover{transform:translateY(-8px) rotate(-1deg)}
+  .pc .idx{position:absolute;top:12px;left:14px;font:700 22px/1 var(--serif)}
+  .pc .idx span{display:block;font-size:18px}
+  .pc.red .idx{color:#b0201b}
+  .pc h3{font:700 15px/1.25 var(--sans);margin-bottom:6px}
+  .pc p{font-size:13px;line-height:1.45;color:#3d3a33}
+  .gap{grid-column:span 1}
+
+  /* setup */
+  .setup{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  ol{list-style:none;counter-reset:n}
+  ol li{counter-increment:n;display:grid;grid-template-columns:64px 1fr;padding:22px 0;border-bottom:1px solid var(--rule)}
+  ol li:before{content:counter(n,decimal-leading-zero);font:400 34px/1 var(--serif);color:var(--gold)}
+  ol li b{display:block;font-size:17px;margin-bottom:4px}
+  ol li span{color:#bdb6a4;font-size:15px}
+  code{font:13px var(--mono);color:var(--gold2);background:#17150f;padding:2px 6px}
+  .shot{border:1px solid var(--rule)}
   .shot img{display:block;width:100%}
-  section{padding:64px 0;border-top:1px solid var(--line)}
-  h2{font-size:30px;margin-bottom:8px;letter-spacing:-.01em}
-  h2 + p.sub{color:var(--muted);margin-bottom:34px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
-  .card h3{color:var(--gold);font-size:16px;margin-bottom:8px}
-  .card p{color:#bdbdbd;font-size:15px}
-  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .steps .card{position:relative;padding-top:54px}
-  .steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:18px;left:22px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#111;font-weight:800;display:flex;align-items:center;justify-content:center}
-  table{width:100%;border-collapse:collapse;font-size:15px}
-  td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
-  td:first-child{color:var(--gold);width:190px;font-weight:600}
-  td:last-child{color:#c9c9c9}
-  .cta{text-align:center;padding:72px 0}
-  .cta p{color:var(--muted);margin:10px 0 26px}
-  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:13px}
-  footer p+p{margin-top:8px}
-  @media(max-width:860px){.hero{grid-template-columns:1fr}h1{font-size:40px}.grid,.steps{grid-template-columns:1fr}nav .links{display:none}}
+  .cap{font:12px var(--mono);color:var(--dim);margin-top:10px}
+
+  /* facts */
+  dl{display:grid;grid-template-columns:220px 1fr;border-top:1px solid var(--rule)}
+  dt,dd{padding:20px 0;border-bottom:1px solid var(--rule)}
+  dt{font:12px/1.6 var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
+  dd{color:#cfc8b6}
+
+  /* note */
+  .note{display:grid;grid-template-columns:220px 1fr;gap:0}
+  .note blockquote{font:400 italic clamp(22px,2.6vw,30px)/1.4 var(--serif);color:var(--bone);max-width:30em}
+  .note cite{display:block;margin-top:22px;font:normal 12px var(--mono);color:var(--gold);letter-spacing:.08em}
+
+  footer{border-top:1px solid var(--rule);padding:36px 0 60px;display:flex;justify-content:space-between;gap:20px;
+    font:12px/1.7 var(--mono);color:var(--dim)}
+  footer a{color:var(--dim)}
+
+  @media(max-width:900px){
+    .hero,.setup{grid-template-columns:1fr}.ticket{transform:none}
+    .board{grid-template-columns:repeat(2,1fr)}
+    dl,.note{grid-template-columns:1fr} dt{padding-bottom:0;border:0}
+    footer{flex-direction:column}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <div class="brand"><img src="icon.png" alt="">HandFlow</div>
-    <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">Details</a><a href="https://github.com/themonetist/handflow-releases/releases/latest">Download</a></div>
-  </nav>
+<div class="w">
+  <div class="top">
+    <a class="mark" href="#"><img src="icon.png" alt="">HandFlow</a>
+    <span>by The Monetist</span>
+    <a class="dl" href="https://github.com/themonetist/handflow-releases/releases/latest">Download</a>
+  </div>
 
-  <header class="hero">
+  <section class="hero">
     <div>
-      <h1>Your ClubGG hands,<br><span>live in PokerTracker 4.</span></h1>
-      <p class="lead">HandFlow reads your ClubGG tables while you play and writes every finished hand as a PokerTracker 4 hand history. Cash games and sit-and-goes, with buy-in, finish position and prize.</p>
-      <a class="btn primary" href="https://github.com/themonetist/handflow-releases/releases/latest">Download for Windows</a>
-      <a class="btn ghost" href="#how">How it works</a>
-      <p class="meta">Windows 10/11 · PokerTracker 4 · automatic updates</p>
+      <div class="kicker">FOR CLUBGG PLAYERS WHO USE POKERTRACKER 4</div>
+      <h1>You play.<br>It <em>writes</em><br>it down.</h1>
+      <p>Every hand you play on ClubGG shows up in PokerTracker by itself. Your stats and your sit-and-go results, without lifting a finger.</p>
+      <div class="act">
+        <a class="btn" href="https://github.com/themonetist/handflow-releases/releases/latest">Get HandFlow</a>
+        <small>Windows · updates itself</small>
+      </div>
     </div>
-    <div class="shot"><img src="screenshot.png" alt="HandFlow window showing two tracked tables"></div>
-  </header>
 
-  <section id="features">
-    <h2>What it does</h2>
-    <p class="sub">Open HandFlow, play. Nothing to export, nothing to copy.</p>
-    <div class="grid">
-      <div class="card"><h3>Live import</h3><p>Each hand is written as soon as it ends. PokerTracker 4 picks it up through “Get Hands While Playing”.</p></div>
-      <div class="card"><h3>Sit-and-goes</h3><p>Tournament ID, buy-in and fee, blind levels, finish positions and prizes. Your results show up in PokerTracker 4’s tournament stats.</p></div>
-      <div class="card"><h3>Cash games</h3><p>Blinds, antes, all-in cards and showdowns, with the table name ClubGG shows.</p></div>
-      <div class="card"><h3>Stays on your PC</h3><p>Capture, conversion and hand files are local. The only network request is the update check.</p></div>
-      <div class="card"><h3>Join anytime</h3><p>Start HandFlow before or after ClubGG. It recovers the connection state of a table that is already running.</p></div>
-      <div class="card"><h3>Updates itself</h3><p>When ClubGG changes something, the fix is released once and every installed copy updates on its next start.</p></div>
+    <div class="ticket" aria-label="Example hand history">
+      <div class="hd"><span>WHAT POKERTRACKER RECEIVES</span><span>HAND #571714406</span></div>
+      <pre id="hh"></pre><span class="cursor"></span>
+      <div class="stamp" id="stamp">IMPORTED ✓<br>POKERTRACKER 4</div>
     </div>
   </section>
 
-  <section id="how">
-    <h2>How it works</h2>
-    <p class="sub">Setup takes about two minutes.</p>
-    <div class="steps">
-      <div class="card"><h3>Run HandFlow</h3><p>Start HandFlow.exe and accept the administrator prompt. Windows needs it for packet capture.</p></div>
-      <div class="card"><h3>Add the folder once</h3><p>In PokerTracker 4: Configure → Site Configuration → RedDragon → add <b>Documents\HandFlow\Hands</b>. HandFlow shows whether this is set.</p></div>
-      <div class="card"><h3>Play ClubGG</h3><p>Hands appear in PokerTracker 4 within seconds of finishing. The HandFlow window shows each table and its hand count.</p></div>
+  <section class="sec">
+    <div class="lbl">What you get</div>
+    <h2>Play your session. <em>The rest is done.</em></h2>
+    <div class="board">
+      <div><div class="street">Flop</div>
+        <div class="pc"><div class="idx">A<span>♠</span></div><h3>Automatic</h3><p>Every hand is in PokerTracker before the next one is dealt.</p></div></div>
+      <div><div class="street">&nbsp;</div>
+        <div class="pc red"><div class="idx">K<span>♥</span></div><h3>Real SNG results</h3><p>Buy-ins, finishes and prizes are tracked, so your profit and ROI add up.</p></div></div>
+      <div><div class="street">&nbsp;</div>
+        <div class="pc"><div class="idx">Q<span>♣</span></div><h3>Cash games too</h3><p>Every hand, every showdown.</p></div></div>
+      <div><div class="street">Turn</div>
+        <div class="pc red"><div class="idx">J<span>♦</span></div><h3>Open it anytime</h3><p>Forgot to start it? It catches up with the tables you’re already playing.</p></div></div>
+      <div><div class="street">River</div>
+        <div class="pc"><div class="idx">T<span>♠</span></div><h3>Always up to date</h3><p>When ClubGG changes something, HandFlow updates itself.</p></div></div>
     </div>
   </section>
 
-  <section id="faq">
-    <h2>Details</h2>
-    <p class="sub">What it touches, and what it does not.</p>
-    <table>
-      <tr><td>Read-only</td><td>HandFlow listens to your own ClubGG connection with Windows’ built-in packet monitor (pktmon). It sends nothing to ClubGG, does not log in, and never takes poker actions.</td></tr>
-      <tr><td>Local</td><td>Capture, conversion and the hand files stay on your PC. The only network request is the update check on GitHub.</td></tr>
-      <tr><td>Requirements</td><td>Windows 10/11, administrator rights, the ClubGG desktop client, PokerTracker 4.</td></tr>
-      <tr><td>Limits</td><td>One table window per tournament. If HandFlow starts while a table is already open, close the table window once and open it again so player names and buy-in are read.</td></tr>
-      <tr><td>Not affiliated</td><td>HandFlow is an independent tool. It is not affiliated with ClubGG or PokerTracker. Product names belong to their owners. Check the terms of the sites you play on before using any third-party tool.</td></tr>
-    </table>
+  <section class="sec setup">
+    <div>
+      <div class="lbl">Setup</div>
+      <h2>Set it up <em>once.</em></h2>
+      <ol>
+        <li><div><b>Open HandFlow</b><span>Click “Yes” when Windows asks.</span></div></li>
+        <li><div><b>Connect PokerTracker</b><span>Add one folder in PokerTracker’s settings. HandFlow shows you which one and tells you when it’s connected.</span></div></li>
+        <li><div><b>Play</b><span>Open ClubGG and play like always. That’s it.</span></div></li>
+      </ol>
+    </div>
+    <div>
+      <div class="shot"><img src="screenshot.png" alt="The HandFlow window tracking two tables"></div>
+      <div class="cap">HandFlow running: two tables, every hand counted.</div>
+    </div>
   </section>
 
-  <section class="cta">
-    <h2>Get HandFlow</h2>
-    <p>One file, no installer. Updates itself.</p>
-    <a class="btn primary" href="https://github.com/themonetist/handflow-releases/releases/latest">Download for Windows</a>
+  <section class="sec">
+    <div class="lbl">Good to know</div>
+    <h2>It watches. <em>It never plays.</em></h2>
+    <dl>
+      <dt>Only watches</dt><dd>HandFlow reads what ClubGG shows you. It never clicks, never bets and never logs in anywhere.</dd>
+      <dt>Stays with you</dt><dd>Your hands never leave your computer.</dd>
+      <dt>You need</dt><dd>A Windows PC, ClubGG and PokerTracker 4.</dd>
+      <dt>Independent</dt><dd>Made by a player, not by ClubGG or PokerTracker. Check your site’s rules on third-party tools.</dd>
+    </dl>
+  </section>
+
+  <section class="sec note">
+    <div class="lbl">Why</div>
+    <div>
+      <blockquote>“I play SNGs on ClubGG and wanted my hands in PokerTracker without exporting anything. So I built the thing that does it while I play.”</blockquote>
+      <cite>— FLO · THE MONETIST</cite>
+    </div>
   </section>
 
   <footer>
-    <p>© 2026 The Monetist · <a href="https://themonetist.com">themonetist.com</a> · <a href="https://handflow.themonetist.com">handflow.themonetist.com</a></p>
-    <p>HandFlow is not affiliated with ClubGG or PokerTracker.</p>
+    <span>© 2026 The Monetist · <a href="https://themonetist.com">themonetist.com</a></span>
+    <span>HandFlow is not affiliated with ClubGG or PokerTracker.</span>
   </footer>
 </div>
+
+<script>
+const lines = [
+ "Tournament #4259465, $30+$3 Hold'em No Limit",
+ "Level V (125/250) - 2026/12/06 20:10:20 UTC",
+ "Table '4259465 TB1' 3-max Seat #2 is the button",
+ "Seat 1: riverrat (1832 in chips)",
+ "Seat 2: monetist (4193 in chips)",
+ "Seat 3: nitbox (8975 in chips)",
+ "*** HOLE CARDS ***",
+ "monetist: folds",
+ "nitbox: raises 8687 to 8937 and is all-in",
+ "riverrat: calls 1544 and is all-in",
+ "*** FLOP *** [J♦ 8♣ 4♠]",
+ "*** TURN *** [J♦ 8♣ 4♠] [4♥]",
+ "*** RIVER *** [J♦ 8♣ 4♠ 4♥] [Q♣]",
+ "riverrat: shows [9♥ 7♥]",
+ "nitbox: shows [J♣ 9♠]",
+ "nitbox collected 3702 from pot",
+ "riverrat finished the tournament in 3rd place"
+];
+const pre = document.getElementById("hh"), stamp = document.getElementById("stamp");
+let i = 0, j = 0;
+function tick(){
+  if (i >= lines.length){ stamp.classList.add("on"); setTimeout(()=>{pre.textContent="";stamp.classList.remove("on");i=0;j=0;tick();},4200); return; }
+  const l = lines[i];
+  pre.textContent += l[j++] ?? "";
+  if (j > l.length){ pre.textContent += "\n"; i++; j = 0; setTimeout(tick, 140); }
+  else setTimeout(tick, 14);
+}
+if (matchMedia("(prefers-reduced-motion: reduce)").matches){ pre.textContent = lines.join("\n"); stamp.classList.add("on"); }
+else tick();
+</script>
 </body>
 </html>
