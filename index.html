@@ -6,6 +6,19 @@
 <title>HandFlow — ClubGG into PokerTracker 4. $2.42 a month.</title>
 <meta name="description" content="HandFlow puts every ClubGG hand into PokerTracker 4 while you play. $2.42 a month, billed yearly. 7-day free trial. Money back if it doesn't work for you.">
 <link rel="icon" href="favicon.png">
+<link rel="canonical" href="https://handflow.themonetist.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HandFlow">
+<meta property="og:title" content="HandFlow — ClubGG hands into PokerTracker 4">
+<meta property="og:description" content="Every ClubGG hand and sit-and-go result in PokerTracker while you play. 7-day free trial, then $2.42 a month billed yearly.">
+<meta property="og:url" content="https://handflow.themonetist.com/">
+<meta property="og:image" content="https://handflow.themonetist.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050505">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HandFlow", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "UtilitiesApplication", "description": "Imports ClubGG cash game and sit-and-go hands into PokerTracker 4 while you play.", "url": "https://handflow.themonetist.com/", "downloadUrl": "https://github.com/themonetist/handflow-releases/releases/latest/download/HandFlow.exe", "offers": {"@type": "Offer", "price": "29.00", "priceCurrency": "USD", "category": "subscription", "description": "Yearly license, 7-day free trial"}, "publisher": {"@type": "Organization", "name": "The Monetist", "url": "https://themonetist.com"}}</script>
+
 <style>
   :root{--bg:#050505;--panel:#0d0d0d;--line:#1f1f1f;--text:#f2f2f2;--soft:#a3a3a3;--dim:#6b6b6b;--gold:#d4af37;--gold2:#f6dc85}
   *{margin:0;padding:0;box-sizing:border-box}
@@ -139,7 +152,7 @@
   <a class="logo" href="#"><img src="icon.png" alt="">HandFlow</a>
   <div class="links">
     <a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
-    <a class="cta" href="#pricing">Get HandFlow</a>
+    <a class="cta" href="https://github.com/themonetist/handflow-releases/releases/latest/download/HandFlow.exe">Free trial</a>
   </div>
 </div></nav>
 
@@ -148,17 +161,17 @@
   <h1>ClubGG into PokerTracker.<br><span class="g">$2.42 a month. That’s it.</span></h1>
   <p>Every hand and every sit-and-go result lands in PokerTracker while you play. Try it free for 7 days.</p>
   <div class="btns">
-    <a class="btn p" href="#pricing">Start free trial</a>
+    <a class="btn p" href="https://github.com/themonetist/handflow-releases/releases/latest/download/HandFlow.exe">Start free trial</a>
     <a class="btn s" href="#how">See how it works</a>
   </div>
-  <div class="note">Windows · ClubGG · PokerTracker 4</div>
+  <div class="note">Free download for Windows · no card needed for the trial</div>
   <div class="stage" aria-label="HandFlow tracking two ClubGG tables">
     <div class="win app" id="app">
       <div class="a-head"><img src="icon.png" alt=""><div><b>HandFlow</b><small>ClubGG → PokerTracker 4</small></div><span class="ver">v0.2.0</span></div>
       <div class="a-status"><span class="led"></span><div><b>Tracking 2 tables</b><small>Hands are saved and PokerTracker 4 imports them automatically.</small></div><span class="a-btn">Pause</span></div>
       <div class="a-tiles">
-        <div><small>HANDS THIS SESSION</small><b id="cnt">43</b></div>
-        <div><small>TABLES</small><b>2</b></div>
+        <div><small>HANDS TRACKED</small><b id="cnt">1,287</b></div>
+        <div><small>GAMES TRACKED</small><b>61</b></div>
         <div><small>SKIPPED</small><b>0</b></div>
         <div><small>CLUBGG</small><b class="ok">Connected</b></div>
       </div>
@@ -236,19 +249,19 @@
 <div class="end"><div class="w">
   <h2>Stop exporting. <span class="g">Start tracking.</span></h2>
   <p class="lead">Try it free for 7 days. Then $2.42 a month, billed yearly.</p>
-  <div class="btns"><a class="btn p" href="#pricing">Start free trial</a></div>
+  <div class="btns"><a class="btn p" href="https://github.com/themonetist/handflow-releases/releases/latest/download/HandFlow.exe">Start free trial</a></div>
 </div></div>
 
 <footer><div class="w">
-  <span>© 2026 The Monetist · <a href="https://themonetist.com">themonetist.com</a> · <a href="mailto:support@themonetist.com">support@themonetist.com</a></span>
-  <span>HandFlow is not affiliated with ClubGG or PokerTracker.</span>
+  <span>© 2026 The Monetist · <a href="https://themonetist.com">themonetist.com</a> · <a href="legal/imprint.html">Imprint</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/terms.html">Terms</a> · <a href="mailto:support@themonetist.com">support@themonetist.com</a></span>
+  <span><a href="guides/import-clubgg-hands-into-pokertracker-4.html">Import ClubGG hands into PT4</a> · <a href="guides/clubgg-hand-history.html">ClubGG hand history</a> · <a href="guides/track-clubgg-sit-and-go-results.html">SNG results</a> · HandFlow is not affiliated with ClubGG or PokerTracker.</span>
 </div></footer>
 
 <script>
 (() => {
   const log = document.getElementById("log"), cnt = document.getElementById("cnt"), toast = document.getElementById("toast");
   const app = document.getElementById("app"), stage = app.parentElement;
-  let hands = 43, id = 571755551, t = [17, 26];
+  let hands = 1287, id = 571755551, t = [17, 26];
   const time = () => new Date().toTimeString().slice(0, 5);
   function line(text){ const d = document.createElement("div"); d.innerHTML = "<i>" + time() + "</i>" + text; log.prepend(d); while (log.children.length > 7) log.lastChild.remove(); }
   ["ClubGG connection found","Hand 571755549 saved","Hand 571755550 saved","Hand 571755551 saved"].forEach(line);
@@ -270,7 +283,7 @@
       ], { duration: 1150 + k * 90, easing: "cubic-bezier(.45,.05,.3,1)", fill: "forwards" }).onfinish = () => c.remove();
     });
     setTimeout(() => {
-      hands++; id++; cnt.textContent = hands; bump(cnt);
+      hands++; id++; cnt.textContent = hands.toLocaleString("en-US"); bump(cnt);
       const which = hands % 2; t[which]++; const te = document.getElementById("t" + which); te.textContent = t[which]; bump(te);
       line("Hand " + id + " saved");
       toast.classList.add("on"); setTimeout(() => toast.classList.remove("on"), 1400);

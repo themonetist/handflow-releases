@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://handflow.themonetist.com/sitemap.xml
