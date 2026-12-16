@@ -281,6 +281,17 @@
   }
 </style>
 <style>
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;min-height:100vh}
+  main.dl{flex:1;display:flex;align-items:center;position:relative}
+  main.dl:before{content:"";position:absolute;left:50%;top:42%;width:720px;height:420px;transform:translate(-50%,-50%);
+    background:radial-gradient(closest-side,rgba(212,175,55,.16),transparent);pointer-events:none}
+  main.dl .w{position:relative;width:100%}
+  .dl .ic{animation:float 6s ease-in-out infinite}
+  .dlbtn{display:inline-flex!important;align-items:center;gap:12px;padding:18px 34px!important;font-size:18px!important;border-radius:16px!important}
+  .dlbtn svg{width:22px;height:22px;fill:#111}
+  .dl-note{margin-top:14px;color:var(--dim);font-size:13px}
+  @keyframes float{50%{transform:translateY(-8px)}}
   .dl{padding:90px 0 110px;text-align:center}
   .dl .ic{width:84px;height:84px;border-radius:20px;margin:0 auto 22px;display:block;box-shadow:0 18px 50px -14px rgba(212,175,55,.55)}
   .dl h1{font-size:clamp(32px,4.6vw,48px);margin:0 auto 12px}
@@ -310,7 +321,10 @@
   <img class="ic" src="icon.png" alt="HandFlow">
   <h1>Get HandFlow</h1>
   <p class="sub">For Windows 10 and 11 · 7-day free trial, no card needed</p>
-  <div class="btns"><a class="btn p" href="https://github.com/themonetist/handflow-releases/releases/latest/download/HandFlow.exe" download>Download now<span class="ar">↓</span></a></div>
+  <div class="btns"><a class="btn p dlbtn" href="https://github.com/themonetist/handflow-releases/releases/latest/download/HandFlow.exe" download>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.5 10 3.4v7.9H2zm9-1.2L22 2v9.3H11zM2 12.3h8v7.9L2 19.1zm9 0h11V22l-11-1.5z"/></svg>
+    <span>Download for Windows</span></a></div>
+  <p class="dl-note">Free for 7 days · then $29 once</p>
 </div></main>
 <footer><div class="w">
   <div class="f-top">
