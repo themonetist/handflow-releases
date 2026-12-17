@@ -335,7 +335,7 @@
   <p>Your ClubGG hand histories land in PokerTracker 4 while you play.<br><span style="color:var(--gold);font-weight:700">+</span> Automatic table layout across poker sites.</p>
   <div class="btns">
     <a class="btn p" href="download.html">Start free trial<span class="ar">→</span></a>
-    <a class="btn s" href="#demo"><span class="pl">▶</span> Watch the demo · 4:28</a>
+    <a class="btn s" href="#demo" id="watch-demo"><span class="pl">▶</span> Watch the demo · 4:28</a>
   </div>
   <div class="note">Free download for Windows · no card needed for the trial</div>
   <div class="demo" id="demo">
@@ -347,7 +347,7 @@
       <span class="demo-time">▶ 4:28</span>
       <span class="demo-load"><i></i>Loading video…</span>
     </button>
-    <p class="demo-note">Video hosted on Loom. It loads only when you click play.</p>
+    <p class="demo-note">Video hosted on Loom.</p>
   </div>
 </div></header>
 
@@ -567,6 +567,9 @@
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "52a6ce1fd5ce49be9d5ab56d733fb1cb"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
+(function(){var w=document.getElementById("watch-demo"),d=document.getElementById("demo");if(!w||!d)return;w.addEventListener("click",function(e){
+e.preventDefault();var r=d.getBoundingClientRect();window.scrollTo({top:scrollY+r.top-Math.max(16,(innerHeight-r.height)/2),behavior:"smooth"});
+var p=d.querySelector(".demo-play");if(p)p.click()})})();
 (function(){var b=document.querySelector(".demo-play");if(!b)return;b.addEventListener("click",function(){
 if(b.classList.contains("loading"))return;b.classList.add("loading");
 var w=document.createElement("div");w.className="demo-wrap";b.parentNode.insertBefore(w,b);w.appendChild(b);
