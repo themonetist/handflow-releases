@@ -141,7 +141,7 @@
 .trio{max-width:940px;margin:56px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
 .trio div{border:1px solid rgba(212,175,55,.18);border-radius:16px;padding:18px 20px;background:linear-gradient(180deg,rgba(212,175,55,.06),rgba(212,175,55,0))}
 .trio b{display:block;font-size:16px;color:#f2f2f2;margin-bottom:5px}.trio span{font-size:13.5px;color:#9a9a9a;line-height:1.5}
-.stage-cap{margin:84px auto 0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d4af37}
+.stage-cap{margin:64px auto 0;text-align:center;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d4af37}
 .stage-cap+.stage{margin-top:18px}
 @media(max-width:760px){.trio{grid-template-columns:1fr}}
 .demo .demo-note{font-size:12px;line-height:1.5;color:#7a7a7a;text-align:center;margin:10px 0 0;max-width:none}
@@ -348,10 +348,18 @@
     </button>
     <p class="demo-note">Video hosted on Loom. It loads only when you click play.</p>
   </div>
-  <div class="trio">
-    <div><b>Every hand in PokerTracker 4</b><span>Written after each hand, while you play</span></div>
-    <div><b>What you really won</b><span>Rakeback, eco, staking share, your currency</span></div>
-    <div><b>Tables in their spot</b><span>Each new table snaps into your layout</span></div>
+</div></header>
+
+<section id="how"><div class="w">
+  <div class="eyebrow">How it works</div>
+  <h2>ClubGG hand converter. Easy setup.</h2>
+  <p class="lead">You need ClubGG and PokerTracker 4 on a Windows PC. HandFlow’s setup guide does the rest.</p>
+  <div class="flow">
+    <div class="node"><div class="ico wide"><img src="brands/clubgg_wordmark.svg" alt="ClubGG logo"></div><h3>ClubGG</h3><p>Sends the hand data to your PC while you play.</p></div>
+    <div class="pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="node main"><div class="ico"><img src="icon.png" alt=""></div><h3>HandFlow</h3><p>Reads it on your PC and writes each finished hand to its hand folder. Sends nothing to ClubGG, clicks nothing.</p></div>
+    <div class="pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="node"><div class="ico"><img src="brands/pt4_chip_icon.svg" alt="PokerTracker logo" class="chip-ico"></div><h3>PokerTracker 4</h3><p>“Add it for me” connects the folder in one click. Turn on Get Hands While Playing, done.</p></div>
   </div>
   <div class="stage-cap">The HandFlow window</div>
   <div class="stage" aria-label="HandFlow tracking two ClubGG tables">
@@ -376,19 +384,6 @@
       <div class="a-foot"><span class="gold">⚙ Settings</span><span class="green">PT4: folder connected</span><span class="sp"></span><span class="green">Licensed</span><span>Up to date</span></div>
     </div>
     <div class="toast" id="toast">✓ PokerTracker 4 · hand imported</div>
-  </div>
-</div></header>
-
-<section id="how"><div class="w">
-  <div class="eyebrow">How it works</div>
-  <h2>ClubGG hand converter. Easy setup.</h2>
-  <p class="lead">You need ClubGG and PokerTracker 4 on a Windows PC. HandFlow’s setup guide does the rest.</p>
-  <div class="flow">
-    <div class="node"><div class="ico wide"><img src="brands/clubgg_wordmark.svg" alt="ClubGG logo"></div><h3>ClubGG</h3><p>Sends the hand data to your PC while you play.</p></div>
-    <div class="pipe" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="node main"><div class="ico"><img src="icon.png" alt=""></div><h3>HandFlow</h3><p>Reads it on your PC and writes each finished hand to its hand folder. Sends nothing to ClubGG, clicks nothing.</p></div>
-    <div class="pipe" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="node"><div class="ico"><img src="brands/pt4_chip_icon.svg" alt="PokerTracker logo" class="chip-ico"></div><h3>PokerTracker 4</h3><p>“Add it for me” connects the folder in one click. Turn on Get Hands While Playing, done.</p></div>
   </div>
   <div class="notes">
     <div class="info"><b>Built for PokerTracker 4</b><p>No Limit Hold’em cash games and sit-and-goes. Omaha and other formats are not written.</p></div>
