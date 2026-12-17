@@ -119,15 +119,6 @@
   .a-foot{display:flex;gap:18px;margin-top:10px;font-size:11px;color:#5a5a5a}.a-foot .sp{flex:1}.a-foot .gold{color:#d4af37;font-weight:700}.a-foot .green{color:#3ddc84}
   @media(max-width:820px){.a-tiles{grid-template-columns:1fr 1fr!important}.graph{grid-column:1/-1}.a-body{grid-template-columns:1fr!important}.a-lay{display:none}}
   @media(max-width:820px){.a-tiles{grid-template-columns:repeat(2,1fr)}.a-body{grid-template-columns:1fr}.toast{right:8px}.app{padding:14px}}
-.demo{max-width:900px;margin:56px auto 0}
-.demo-play,.demo iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;border:1px solid rgba(212,175,55,.28);border-radius:18px;overflow:hidden;background:#0b0b0b;padding:0;cursor:pointer;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(212,175,55,.04)}
-.demo-play img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.72);transition:filter .35s,transform .6s}
-.demo-play:hover img{filter:brightness(.9);transform:scale(1.015)}
-.demo-btn{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:linear-gradient(180deg,#f6dc85,#d4af37);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(212,175,55,.55);animation:demoPulse 2.4s infinite}
-.demo-btn svg{width:34px;height:34px;fill:#111;margin-left:4px}
-@keyframes demoPulse{0%{box-shadow:0 0 0 0 rgba(212,175,55,.5)}70%{box-shadow:0 0 0 22px rgba(212,175,55,0)}100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}
-.demo-cap{position:absolute;left:18px;bottom:16px;font-size:14px;font-weight:600;color:#f2f2f2;background:rgba(0,0,0,.55);padding:7px 13px;border-radius:999px;backdrop-filter:blur(6px)}
-.demo-note{font-size:12px;color:#7a7a7a;text-align:center;margin-top:10px}
   section{padding:120px 0 0}
   .eyebrow{color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.02em}
   h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px;max-width:680px}
@@ -297,7 +288,6 @@
     .amount b{font-size:46px}
   }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"How HandFlow tracks ClubGG hands in PokerTracker 4","description":"Demo of HandFlow, the ClubGG hand converter for PokerTracker 4: live hand import, hand replays, weekly winnings graph with rakeback and eco, table layout and HUD.","thumbnailUrl":"https://handflow.themonetist.com/demo-poster.jpg","uploadDate":"2026-12-17","duration":"PT3M47S","embedUrl":"https://www.loom.com/embed/d329b35fdec4498b9c92247a8bdcf8d0"}</script>
 </head>
 <body>
 
@@ -353,14 +343,6 @@
     <div class="node main"><div class="ico"><img src="icon.png" alt=""></div><h3>HandFlow</h3><p>Reads it on your PC and writes each finished hand to its hand folder. Sends nothing to ClubGG, clicks nothing.</p></div>
     <div class="pipe" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="node"><div class="ico"><img src="brands/pt4_chip_icon.svg" alt="PokerTracker logo" class="chip-ico"></div><h3>PokerTracker 4</h3><p>“Add it for me” connects the folder in one click. Turn on Get Hands While Playing, done.</p></div>
-  </div>
-  <div class="demo" id="demo">
-    <button class="demo-play" type="button" aria-label="Play the HandFlow demo video (3:47)">
-      <img src="demo-poster.jpg" alt="HandFlow next to a ClubGG table with the PokerTracker 4 HUD" width="1024" height="576" loading="lazy">
-      <span class="demo-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-      <span class="demo-cap">Watch HandFlow in action · 3:47</span>
-    </button>
-    <p class="demo-note">Video hosted on Loom. It loads only when you click play.</p>
   </div>
   <div class="notes">
     <div class="info"><b>Built for PokerTracker 4</b><p>No Limit Hold’em cash games and sit-and-goes. Omaha and other formats are not written.</p></div>
@@ -543,11 +525,6 @@
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "52a6ce1fd5ce49be9d5ab56d733fb1cb"}'></script><!-- End Cloudflare Web Analytics -->
-<script>
-(function(){var b=document.querySelector(".demo-play");if(!b)return;b.addEventListener("click",function(){
-var f=document.createElement("iframe");f.src="https://www.loom.com/embed/d329b35fdec4498b9c92247a8bdcf8d0?autoplay=1&hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true";
-f.title="HandFlow demo video";f.allow="autoplay; fullscreen";f.setAttribute("allowfullscreen","");b.replaceWith(f)})})();
-</script>
 <script defer src="https://handflow-stats.dermonetist.workers.dev/t.js"></script>
 </body>
 </html>
