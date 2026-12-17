@@ -138,6 +138,12 @@
 @keyframes demoSpin{to{transform:rotate(360deg)}}
 .demo-play.loading .demo-load{display:flex}.demo-play.loading .demo-btn{display:none}
 .demo-wrap{position:relative}.demo-wrap iframe{position:absolute;inset:0;opacity:0;transition:opacity .4s}.demo-wrap.ready iframe{opacity:1}
+.trio{max-width:940px;margin:56px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+.trio div{border:1px solid rgba(212,175,55,.18);border-radius:16px;padding:18px 20px;background:linear-gradient(180deg,rgba(212,175,55,.06),rgba(212,175,55,0))}
+.trio b{display:block;font-size:16px;color:#f2f2f2;margin-bottom:5px}.trio span{font-size:13.5px;color:#9a9a9a;line-height:1.5}
+.stage-cap{margin:84px auto 0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d4af37}
+.stage-cap+.stage{margin-top:18px}
+@media(max-width:760px){.trio{grid-template-columns:1fr}}
 .demo .demo-note{font-size:12px;line-height:1.5;color:#7a7a7a;text-align:center;margin:10px 0 0;max-width:none}
 .btn .pl{color:#d4af37;margin-right:4px}
 @media(max-width:640px){.demo-txt{max-width:70%;left:7%}.demo-btn{right:8%;width:64px;height:64px;margin-top:-32px}.demo-btn svg{width:26px;height:26px}}
@@ -342,6 +348,12 @@
     </button>
     <p class="demo-note">Video hosted on Loom. It loads only when you click play.</p>
   </div>
+  <div class="trio">
+    <div><b>Every hand in PokerTracker 4</b><span>Written after each hand, while you play</span></div>
+    <div><b>What you really won</b><span>Rakeback, eco, staking share, your currency</span></div>
+    <div><b>Tables in their spot</b><span>Each new table snaps into your layout</span></div>
+  </div>
+  <div class="stage-cap">The HandFlow window</div>
   <div class="stage" aria-label="HandFlow tracking two ClubGG tables">
     <div class="win app" id="app">
       <div class="a-head"><img src="icon.png" alt=""><div><b>HandFlow</b><small>ClubGG → PokerTracker 4</small></div><span class="a-lay">⊞ Table layout</span><span class="ver">v0.3.1</span></div>
